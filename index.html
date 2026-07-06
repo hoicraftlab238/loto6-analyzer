@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ロト6 出現頻度アナリスト</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="wrap">
+    <header class="hero">
+      <p class="eyebrow">LOTO 6 — DRAWING ANALYSIS</p>
+      <h1>出現頻度アナリスト</h1>
+      <p class="lede">
+        2000年10月の第1回から現在までの全当選番号を数え上げ、
+        1〜43の数字がそれぞれ何回出たかを可視化します。
+      </p>
+      <button id="runBtn" class="run-btn">集計する</button>
+      <p id="status" class="status"></p>
+    </header>
+
+    <section id="result" class="result" hidden>
+      <div class="result-head">
+        <h2>出現回数ランキング</h2>
+        <p id="metaInfo" class="meta"></p>
+      </div>
+      <div class="range-row">
+        <label for="rangeSelect">集計する範囲:</label>
+        <select id="rangeSelect">
+          <option value="all">全期間</option>
+          <option value="50">直近50回</option>
+          <option value="100">直近100回</option>
+          <option value="300">直近300回</option>
+        </select>
+      </div>
+      <div id="ballGrid" class="ball-grid"></div>
+    </section>
+
+    <section id="pickSection" class="pick-section" hidden>
+      <div class="result-head">
+        <h2>候補を提案する</h2>
+      </div>
+      <p class="disclaim">
+        ※ここで出す数字はエンタメとしての候補です。過去の出現回数を使っても、実際の当選確率が上がるわけではありません。
+      </p>
+      <div class="range-row">
+        <label for="pickMethod">選び方:</label>
+        <select id="pickMethod">
+          <option value="random">完全ランダム</option>
+          <option value="weighted">出現頻度で重みをつける</option>
+        </select>
+        <button id="pickBtn" class="run-btn small">候補を5セット出す</button>
+      </div>
+      <div id="pickList" class="pick-list"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

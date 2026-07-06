@@ -1,0 +1,208 @@
+:root {
+  --bg: #10152B;
+  --surface: #1B2242;
+  --gold: #D4A94F;
+  --gold-soft: #8A7133;
+  --text: #F2EEE1;
+  --muted: #8891B5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at 50% -10%, #202856 0%, var(--bg) 55%);
+  color: var(--text);
+  font-family: -apple-system, "Hiragino Sans", "Segoe UI", sans-serif;
+  min-height: 100vh;
+}
+
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 64px 24px 80px;
+}
+
+.hero { text-align: center; }
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.28em;
+  color: var(--gold);
+  margin: 0 0 14px;
+  font-weight: 600;
+}
+
+h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(32px, 6vw, 48px);
+  margin: 0 0 18px;
+  letter-spacing: 0.02em;
+}
+
+.lede {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 480px;
+  margin: 0 auto 32px;
+}
+
+.run-btn {
+  background: linear-gradient(180deg, #E4C06B, var(--gold));
+  color: #1B1400;
+  border: none;
+  padding: 14px 36px;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 999px;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  box-shadow: 0 8px 20px rgba(212, 169, 79, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.run-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(212, 169, 79, 0.35); }
+.run-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.run-btn:disabled { opacity: 0.6; cursor: progress; }
+
+.status {
+  margin-top: 16px;
+  min-height: 20px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.result { margin-top: 56px; }
+
+.result-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid rgba(212, 169, 79, 0.25);
+  padding-bottom: 12px;
+  margin-bottom: 28px;
+}
+
+.result-head h2 {
+  font-family: Georgia, serif;
+  font-size: 20px;
+  margin: 0;
+  font-weight: 600;
+}
+
+.meta { color: var(--muted); font-size: 13px; margin: 0; }
+
+.range-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.range-row select {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid rgba(212, 169, 79, 0.35);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+.ball-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 16px;
+}
+
+.ball {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 14px 8px;
+  text-align: center;
+  border: 1px solid rgba(212, 169, 79, 0.15);
+}
+
+.ball .num {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 8px;
+  border-radius: 50%;
+  background: #232B54;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+  border: 2px solid var(--gold-soft);
+}
+
+.ball .count {
+  font-size: 12px;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.ball.top .num {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px rgba(212, 169, 79, 0.18), 0 0 18px rgba(212, 169, 79, 0.45);
+}
+
+.pick-section { margin-top: 56px; }
+
+.disclaim {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0 0 20px;
+}
+
+.run-btn.small {
+  padding: 8px 20px;
+  font-size: 13px;
+  box-shadow: none;
+}
+
+.pick-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.pick-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 10px 16px;
+  border: 1px solid rgba(212, 169, 79, 0.15);
+}
+
+.pick-label {
+  color: var(--muted);
+  font-size: 12px;
+  width: 52px;
+  flex-shrink: 0;
+}
+
+.pick-ball {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #232B54;
+  border: 2px solid var(--gold-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .run-btn { transition: none; }
+}
